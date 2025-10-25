@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>💰 Budget Buddy</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin: 40px; }
+    input, button { padding: 8px; margin: 5px; border-radius: 6px; }
+    table { margin: 20px auto; border-collapse: collapse; }
+    td, th { padding: 8px 15px; border-bottom: 1px solid #ccc; }
+    .summary { margin-top: 20px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h2>💰 Budget Buddy</h2>
+
+  {% if message %}
+  <p><strong>{{ message }}</strong></p>
+  {% endif %}
+
+  <form method="POST">
+    <input type="number" name="weekly_budget" step="0.01" placeholder="Set weekly budget" required>
+    <button name="set_budget">Set Budget</button>
+  </form>
+
+  <form method="POST">
+    <input type="text" name="desc" placeholder="Expense description" required>
+    <input type="number" name="amount" step="0.01" placeholder="Amount" required>
+    <button name="add_expense">Add Expense</button>
+  </form>
+
+  <table>
+    <tr><th>Description</th><th>Amount</th></tr>
+    {% for e in expenses %}
+    <tr><td>{{ e.desc }}</td><td>${{ "%.2f"|format(e.amount) }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <div class="summary">
+    <p>Total Spent: <b>${{ "%.2f"|format(total_spent) }}</b></p>
+    <p>Remaining: <b>${{ "%.2f"|format(remaining) }}</b></p>
+  </div>
+
+  <hr>
+  <a href="/">🏠 Back Home</a>
+</body>
+</html>

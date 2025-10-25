@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>💤 Sleep & Mood Tracker</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin: 40px; }
+    input, select, button { padding: 8px; margin: 5px; border-radius: 6px; }
+    canvas { margin-top: 30px; max-width: 500px; }
+  </style>
+</head>
+<body>
+  <h2>💤 Sleep & Mood Tracker</h2>
+  <p>Log your sleep hours and mood to stay balanced 🌙</p>
+
+  {% if message %}
+  <p><strong>{{ message }}</strong></p>
+  {% endif %}
+
+  <form method="POST">
+    <input type="number" name="hours" step="0.1" placeholder="Hours slept" required>
+    <select name="mood">
+      <option value="😊">😊 Good</option>
+      <option value="😐">😐 Okay</option>
+      <option value="😴">😴 Tired</option>
+      <option value="😔">😔 Sad</option>
+    </select>
+    <button type="submit">Add Entry</button>
+  </form>
+
+  <h3>Last 7 Days</h3>
+  <canvas id="sleepChart"></canvas>
+
+  <script>
+    const ctx = document.getElementById('sleepChart').getContext('2d');
+    const sleepChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: {{ dates|tojson }},
+        datasets: [{
+          label: 'Sleep Hours 😴',
+          data: {{ hours_data|tojson }},
+          borderColor: '#4e79f7',
+          backgroundColor: 'rgba(78,121,247,0.1)',
+          borderWidth: 2,
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'Hours' } }
+        }
+      }
+    });
+  </script>
+
+  <h3>🧠 Moods</h3>
+  <ul style="list-style:none;padding:0;">
+    {% for e in entries %}
+      <li>{{ e.date }} — {{ e.mood }} ({{ e.hours }}h)</li>
+    {% endfor %}
+  </ul>
+
+  <hr>
+  <a href="/">🏠 Back Home</a>
+</body>
+</html>

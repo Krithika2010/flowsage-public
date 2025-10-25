@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🧠 Gratitude Journal</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin: 40px; }
+    input, button { padding: 10px; margin: 5px; border-radius: 6px; }
+    ul { list-style: none; padding: 0; }
+    li { background: #f5f9ff; margin: 8px auto; padding: 10px; width: 300px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h2>🧠 Gratitude Journal</h2>
+  <p>Write one thing you’re grateful for today 🌿</p>
+
+  {% if message %}
+  <p><strong>{{ message }}</strong></p>
+  {% endif %}
+
+  <form method="POST">
+    <input type="text" name="entry" placeholder="I'm grateful for..." required>
+    <button type="submit">Add</button>
+  </form>
+
+  <h3>Recent Gratitudes</h3>
+  <ul>
+    {% for e in entries %}
+      <li><b>{{ e.date }}</b><br>{{ e.text }}</li>
+    {% endfor %}
+  </ul>
+
+  <hr>
+  <a href="/">🏠 Back Home</a>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Review Topic</title></head>
+<body>
+  <h3>Review: {{ topic.subject }} – {{ topic.topic }}</h3>
+  <form method="POST">
+    Rate difficulty:
+    <select name="difficulty">
+      <option>Easy</option>
+      <option>Medium</option>
+      <option>Hard</option>
+    </select>
+    <button type="submit">Save</button>
+  </form>
+  <p><a href="/studyflow">Back</a></p>
+</body>
+</html>

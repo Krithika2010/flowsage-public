@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>📝 Quick Tasks</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    .done { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <h2>📝 Quick Tasks</h2>
+
+  <form method="POST">
+    <input name="task" placeholder="New task..." required>
+    <button name="add">Add</button>
+  </form>
+  <hr>
+
+  {% for t in tasks %}
+    <form method="POST" style="margin: 5px 0;">
+      <span class="{{ 'done' if t.done else '' }}">{{ t.text }}</span>
+      <button name="toggle" value="{{ loop.index0 }}">✔</button>
+      <button name="delete" value="{{ loop.index0 }}">🗑</button>
+    </form>
+  {% else %}
+    <p>No tasks yet!</p>
+  {% endfor %}
+
+  <hr>
+  <a href="/">🏠 Back Home</a>
+</body>
+</html>
